@@ -379,8 +379,8 @@ let qset=0,shOn=0;function quality(q){low=q;const SC=sun.shadow.camera;if(!qset)
 /* everything the game can show is drawn once, tiny, behind the loading screen, so nothing is prepared in the middle of a drive */
 let pwk=null;function prewarm(){if(!pwk){for(const[n,c]of[['tp',3],['lamp',8]])for(let i=0;i<c;i++)get(n).visible=false;const k=scene.children.filter(o=>!o.isLight&&!o.isCamera);pwk=[];for(let i=0;i<k.length;i+=9)pwk.push(k.slice(i,i+9));pwk.push(...['dusk','day','night','rain','gold'],...[0,1,2,3,4].map(i=>'a'+areaAt(i*150)))}
   const c=pwk.shift();if(c===undefined)return false;if(typeof c==='string'){if(c[0]==='a'&&c.length===2)artOf(+c[1]);else envOf(c);return true}
-  const st=[];for(const o of scene.children)if(!o.isLight){st.push([o,o.visible]);o.visible=false}for(const o of c)o.traverse(q=>{st.push([q,q===o?st.find(x=>x[0]===o)[1]:q.visible]);q.visible=true});
-  const pr=R.getPixelRatio();R.setScissorTest(true);R.setScissor(0,0,8/pr,8/pr);R.setViewport(0,0,8/pr,8/pr);R.render(scene,cam);R.setScissorTest(false);R.setViewport(0,0,W,H);R.setRenderTarget(mirT);R.render(scene,mcam);R.setRenderTarget(null);
+  const st=[];for(const o of scene.children)if(!o.isLight){st.push([o,o.visible]);o.visible=false}for(const o of c){if(o.parent!==scene)continue;const was=st.find(x=>x[0]===o)[1];o.traverse(q=>{st.push([q,q===o?was:q.visible]);q.visible=true})}
+  const pr=R.getPixelRatio();R.setScissorTest(true);R.setScissor(0,0,8/pr,8/pr);R.setViewport(0,0,8/pr,8/pr);R.render(scene,cam);R.setScissorTest(false);R.setViewport(0,0,W,H);auto.visible=false;R.setRenderTarget(mirT);R.render(scene,mcam);R.setRenderTarget(null);
   for(const[o,v]of st)o.visible=v;return true}
 const m4=new T.Matrix4(),C1=new T.Color(),C2=new T.Color(),V=new T.Vector3(),V2=new T.Vector3();
 const mixC=(t,a,b,m)=>t.set(a).lerp(C2.set(b),m);
