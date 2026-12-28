@@ -608,7 +608,7 @@ let ld=1;const nap=t=>new Promise(y=>setTimeout(y,t)),bar=v=>{$('lbar').firstChi
 const open3=()=>{if(!ld)return;ld=0;$('game').inert=false;clearInterval(tipT);$('load').classList.add('out');setTimeout(()=>$('load').remove(),460)};
 const TIPS=[['Laal jhandi dikhe to side ho jao','A red flag means deep mud or water'],['Hari patti pakdo, time badhega','Grab the green strip for more time'],['Gaay ke liye horn bajao','Honk to move the cows'],['Nitro se gaadiyan udao','Smash through traffic with nitro'],['Baarish mein ganda auto dhul jaata hai','Rain washes a muddy auto clean']];let tipN=Math.random()*5|0;const tipT=setInterval(()=>{const e=$('ltx');if(e)e.textContent=_(...TIPS[tipN++%5])},1900);
 const go3=async()=>{$('ltx').textContent=_('Auto start ho raha hai...','Starting the auto...');bar(8);await nap(40);if(!S.gfx)open3();const cut=setTimeout(open3,30000),get=u=>load(u).catch(()=>nap(600).then(()=>load(u)));
-  try{await get('three.min.js');bar(40);await get('g3.js');bar(55);await Promise.race([FT,nap(3000)]);await nap(30);if(!ld&&S.gfx)return;
+  try{await get('three.min.js');bar(40);await get('g3.js?v=3000def024');bar(55);await Promise.race([FT,nap(3000)]);await nap(30);if(!ld&&S.gfx)return;
     const q=makeG3({get G(){return G},get mode(){return mode},S,CT,BOSS,riders,stops,AR,SHOPS,SKINS,PIC,FOLK,hash,clamp,slog,areaAt,farArt,AU,acol,STK,FS,FF,trainX,hd:weak?1:1.4},$('gl'));if(q3)q.quality(q3);
     if(ld){let n=0,t=performance.now();while(ld&&q.warm()){n++;if(performance.now()-t>30){bar(Math.min(96,62+n*.4));await nap(0);t=performance.now()}}wm=false;if(!ld&&S.gfx)return}
     G3=q;size();show();if(ld){draw3();await nap(60);draw3();bar(100);await nap(180)}}catch(e){console.warn('3D off',e);G3=null;size()}
@@ -616,10 +616,12 @@ const go3=async()=>{$('ltx').textContent=_('Auto start ho raha hai...','Starting
 const ro=new ResizeObserver(size);ro.observe($('game'));size();
 /* a hit shakes the whole picture; the slight zoom hides the edges */
 let qk=0;const quake=dt=>{const k=S.vib&&!calm&&G.shake>.05&&(mode==='play'||mode==='menu')?Math.min(1.6,G.shake):0;if(mode==='menu'&&G.shake>0)G.shake=Math.max(0,G.shake-dt*2.2);if(!k&&!qk)return;qk=k;const t=k?`translate(${((Math.random()-.5)*20*k).toFixed(1)}px,${((Math.random()-.5)*22*k).toFixed(1)}px) rotate(${((Math.random()-.5)*1.6*k).toFixed(2)}deg) scale(${(1+.05*k).toFixed(3)})`:'';$('gl').style.transform=cv.style.transform=t};
-let last=0,raf;const loop=n=>{const el=n-last,dt=Math.min(.04,el/1e3||0);last=n;if(ld){raf=requestAnimationFrame(loop);return}if(bench&&!bench.done&&mode==='play')testStep(el);if(mode==='play'&&el<400)pace(el);music();quake(dt);if(mode==='play'||mode==='menu'){step(dt);for(const p of G.pop)p.a+=dt;G.pop=G.pop.filter(p=>p.a<1.5);for(const p of G.dust)p.a+=dt*2;for(const p of G.smk)p.a+=dt*2.4;G.smk=G.smk.filter(p=>p.a<1);for(const p of G.sp){p.a+=dt*1.7;p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy-=2.6*dt}G.sp=G.sp.filter(p=>p.a<1);G.dust=G.dust.filter(p=>p.a<1)}
+let last=0,raf;const frame=n=>{const el=n-last,dt=Math.min(.04,el/1e3||0);last=n;if(ld)return;if(bench&&!bench.done&&mode==='play')testStep(el);if(mode==='play'&&el<400)pace(el);music();quake(dt);if(mode==='play'||mode==='menu'){step(dt);for(const p of G.pop)p.a+=dt;G.pop=G.pop.filter(p=>p.a<1.5);for(const p of G.dust)p.a+=dt*2;for(const p of G.smk)p.a+=dt*2.4;G.smk=G.smk.filter(p=>p.a<1);for(const p of G.sp){p.a+=dt*1.7;p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy-=2.6*dt}G.sp=G.sp.filter(p=>p.a<1);G.dust=G.dust.filter(p=>p.a<1)}
   if(A&&eng){eng.frequency.value=34+G.v*7+Math.sin(n/22)*5;const on=mode==='play'&&!S.mute?1:0;eg.gain.value=on*.07;if(wind){wind[0].gain.value=on*(G.w.storm*.5+G.w.dust*.4+G.w.snow*.13)*(.65+.35*Math.sin(n/700));wind[1].frequency.value=380+160*Math.sin(n/900);wet[0].gain.value=on*Math.max(G.w.rain,G.w.storm)*.075}}
   if(mode==='menu'&&$('pv'))preview();
-  if(use3()){if(mode!=='play'&&wm)wm=G3.warm();draw3()}else draw();if(mode==='play')paint();if(mode==='revive'&&!document.hidden){revT-=dt;$('cd').firstChild.style.width=clamp(revT/8*100,0,100)+'%';if(revT<=0)over()}raf=requestAnimationFrame(loop)};
+  if(use3()){if(mode!=='play'&&wm)wm=G3.warm();draw3()}else draw();if(mode==='play')paint();if(mode==='revive'&&!document.hidden){revT-=dt;$('cd').firstChild.style.width=clamp(revT/8*100,0,100)+'%';if(revT<=0)over()}};
+/* one bad frame must never stop the game; if the 3D view keeps failing, the drawn view takes over */
+let errs=0;const loop=n=>{raf=requestAnimationFrame(loop);try{frame(n);errs=0}catch(e){if(++errs===1)console.error(e);if(errs===40&&G3){G3=null;size()}}};
 
 /* ---------- controls ---------- */
 let key=0,held={},drag=null;const setKey=()=>key=held.l&&held.r?(held.last==='l'?-1:1):held.r?1:held.l?-1:0;

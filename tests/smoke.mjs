@@ -8,7 +8,7 @@ const page = await browser.newPage({ viewport: { width: 390, height: 700 } });
 const errors = [];
 page.on('pageerror', (e) => errors.push('JS error: ' + e.message));
 page.on('response', (r) => { if (r.status() >= 400) errors.push(`${r.status()} ${r.url()}`); });
-page.on('console', (m) => { if (m.type() === 'warning' && m.text().startsWith('3D off')) errors.push(m.text()); });
+page.on('console', (m) => { if (m.type() === 'error') errors.push('Console: ' + m.text()); if (m.type() === 'warning' && m.text().startsWith('3D off')) errors.push(m.text()); });
 
 let failed = '';
 try {
@@ -19,7 +19,7 @@ try {
   await page.click('#helpOk', { timeout: 30000 }); // first visit shows the help screen
   await page.waitForSelector('#horn', { state: 'visible', timeout: 60000 });
   console.log('ok - game started');
-  await page.waitForTimeout(4000);
+  await page.waitForTimeout(12000);
   const saved = await page.evaluate(() => localStorage.getItem('autoraja1') !== null);
   if (!saved) errors.push('Progress was not saved');
 } catch (e) { failed = e.message; }

@@ -1,5 +1,5 @@
-const C='auto-raja',F=['./','g3.js','three.min.js','baloo-2-latin-wght-normal.woff2','baloo-2-latin-ext-wght-normal.woff2','baloo-2-devanagari-wght-normal.woff2'];
-self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(F)).then(()=>self.skipWaiting())));
-self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
+const C='auto-raja-1963e1f93000def024',F=['./','g3.js?v=3000def024','three.min.js','baloo-2-latin-wght-normal.woff2','baloo-2-latin-ext-wght-normal.woff2','baloo-2-devanagari-wght-normal.woff2'];
+self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(F.map(f=>new Request(f,{cache:'reload'})))).then(()=>self.skipWaiting())));
+self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('auto-raja')&&x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 /* newest version when online, saved copy when offline */
-self.addEventListener('fetch',e=>{if(e.request.method!=='GET'||!e.request.url.startsWith(self.registration.scope))return;e.respondWith(fetch(e.request).then(r=>{if(r.ok){const k=r.clone();caches.open(C).then(c=>c.put(e.request,k))}return r}).catch(()=>caches.match(e.request,{ignoreSearch:true})))});
+self.addEventListener('fetch',e=>{const u=e.request.url;if(e.request.method!=='GET'||!u.startsWith(self.registration.scope))return;e.respondWith(fetch(u,{cache:'no-cache',credentials:'same-origin'}).then(r=>{if(r.ok){const k=r.clone();caches.open(C).then(c=>c.put(u.split('?c=')[0],k))}return r}).catch(()=>caches.match(u).then(r=>r||caches.match(u,{ignoreSearch:true}))))});

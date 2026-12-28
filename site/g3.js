@@ -318,7 +318,7 @@ const deepT=m=>tex(cvs(256,512,(c,w,h)=>{const R0=(r,f,j)=>{c.fillStyle=f;c.begi
 const deepM=m=>{const g=mk(add=>{const X=1.25;add('matte',cyl(.035,1.9,6),'#6b4a33',X,.85,-.6,0,0,-.12);add('matte',box(.55,.36,.03),'#e0241a',X+.42,1.55,-.6,0,0,-.12);if(m)for(let i=0;i<16;i++){const a=i/16*6.283;add('matte',sph(.17+(i%3)*.05,9),i&1?'#5a3a20':'#47290f',Math.cos(a)*1.15,.03,Math.sin(a)*2.9,0,0,0,1.5,.28,1.9)}}),q=new T.Mesh(new T.PlaneGeometry(2.5,6.4).rotateX(-Math.PI/2),std({userData:{sk:0},map:deepT(m),transparent:true,roughness:m?.62:.3,envMapIntensity:m?.35:.5,polygonOffset:true,polygonOffsetFactor:-4,depthWrite:false}));q.position.y=m?.05:.225;q.renderOrder=4;q.receiveShadow=true;q.frustumCulled=false;g.add(q);return g};
 MAKE.dp0=()=>deepM(0);MAKE.dp1=()=>deepM(1);
 MAKE.zg=()=>zoneT('#19c46a');MAKE.zy=()=>zoneT('#ffb300');
-const pool={},cnt={};const proto={};const get=n=>{const a=pool[n]||(pool[n]=[]),i=cnt[n]=(cnt[n]||0)+1;if(!a[i-1]){let o;if(proto[n]&&n!=='lamp'&&n!=='sea'&&n!=='tp')o=proto[n].clone();else{o=MAKE[n]();proto[n]=proto[n]||o}a[i-1]=o;scene.add(o)}const o=a[i-1];o.visible=true;return o};
+const pool={},cnt={};const proto={};const get=n=>{const a=pool[n]||(pool[n]=[]),i=cnt[n]=(cnt[n]||0)+1;if(!a[i-1]){let o;if(proto[n]&&n!=='lamp'&&n!=='sea'&&n!=='tp')o=proto[n].clone();else{o=MAKE[n]?MAKE[n]():new T.Group();proto[n]=proto[n]||o}a[i-1]=o;scene.add(o)}const o=a[i-1];o.visible=true;return o};
 for(const k of['car','auto','bus','truck','scoot'])MAKE['L'+k]=()=>lightM(k);
 const at=(n,x,z,y=0,ry=0,s=1)=>{const o=get(n);o.position.set(x*XS,y,-z*LZ);o.rotation.set(0,ry,0);o.scale.setScalar(s);return o};
 
