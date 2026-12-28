@@ -1,4 +1,4 @@
-const C='auto-raja-1963e1f93000def024',F=['./','g3.js?v=3000def024','three.min.js','baloo-2-latin-wght-normal.woff2','baloo-2-latin-ext-wght-normal.woff2','baloo-2-devanagari-wght-normal.woff2'];
+const C='auto-raja-1e76fb01ab1dd7bd41',F=['./','g3.js?v=ab1dd7bd41','three.min.js','baloo-2-latin-wght-normal.woff2','baloo-2-latin-ext-wght-normal.woff2','baloo-2-devanagari-wght-normal.woff2'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(F.map(f=>new Request(f,{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('auto-raja')&&x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 /* newest version when online, saved copy when offline */
