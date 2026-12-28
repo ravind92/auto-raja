@@ -13,7 +13,10 @@ page.on('console', (m) => { if (m.type() === 'error') errors.push('Console: ' + 
 let failed = '';
 try {
   await page.goto(url, { waitUntil: 'domcontentloaded' });
-  await page.waitForSelector('#load', { state: 'detached', timeout: 120000 });
+  // browsers that hold sound back show "Tap karo" on the poster first
+  await page.waitForFunction(() => !document.querySelector('#load') || document.querySelector('#load.rdy'), null, { timeout: 120000 });
+  if (await page.$('#load.rdy')) await page.mouse.click(190, 300);
+  await page.waitForSelector('#load', { state: 'detached', timeout: 10000 });
   console.log('ok - loading screen finished');
   await page.click('#play', { timeout: 30000 });
   await page.click('#helpOk', { timeout: 30000 }); // first visit shows the help screen
