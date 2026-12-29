@@ -25,6 +25,15 @@ try {
   await page.waitForTimeout(12000);
   const saved = await page.evaluate(() => localStorage.getItem('autoraja1') !== null);
   if (!saved) errors.push('Progress was not saved');
+  // every city must also open in 3D when the game starts there
+  for (const level of [6, 11, 16, 21, 26, 31]) {
+    await page.goto(url + (url.includes('?') ? '&' : '?') + 'level=' + level, { waitUntil: 'domcontentloaded' });
+    await page.waitForFunction(() => !document.querySelector('#load') || document.querySelector('#load.rdy'), null, { timeout: 120000 });
+    if (await page.$('#load.rdy')) await page.mouse.click(190, 300);
+    await page.waitForSelector('#load', { state: 'detached', timeout: 10000 });
+    if (!(await page.isVisible('#gl'))) errors.push('No 3D when starting at level ' + level);
+  }
+  console.log('ok - every city opens in 3D');
 } catch (e) { failed = e.message; }
 await browser.close();
 server.close();
