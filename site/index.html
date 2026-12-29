@@ -595,7 +595,7 @@ const env=()=>{const dp=PAL[mode==='menu'?1:[1,0,2][Math.floor(Math.max(0,G.d-G.
   yP=yP0+G.cy*U0;cam=G.x*.34;cur=(.034*Math.sin(G.d/31)+.02*Math.sin(G.d/13))*bend*(1-hb)+(.05*Math.sin(G.d/20)+.05*Math.sin(G.d/9.5))*hb;for(const[k,c]of[['snow',['#7f95ad','#dfe6ee','#a5b4c6']],['dust',['#b9803f','#d9a868','#b98048']],['r',['#39455a','#8a96a4','#5b6675']]]){const v=(k==='r'?Math.max(wx.rain*.75,wx.storm*.95,gloom()*.88):wx[k]*.9)*(ngt>.5&&k!=='dust'?.45:1);if(v>0)for(let i=0;i<3;i++)pal[i]=lerp(pal[i],c[i],Math.min(.99,v))}
   const tod=a=>a===0?['dusk','day','night'][PAL.indexOf(dp)]:['','day','rain','night','day','day','gold','day','day','day','day'][a];return{wx,cd:G.cd,gm:gloom(),fl:G.fl,dp,set,grd,pal,lit:Math.max(lit,gloom()*.8),ngt,rain,m,cam,cur,ta:tod(G.pa),tb:tod(G.a),gr:lerp(grd(G.pa)[0],grd(G.a)[0],m),pal0:AR.map((x,i)=>set(i)[2])}};
 function draw(){if(shD){shD=0;SHOP=SHOPS.map(shop)}const{pal,lit,ngt,rain,m,grd}=env();g.save();
-  if(G.shake&&!calm&&S.vib)g.translate((Math.random()-.5)*16*G.shake,(Math.random()-.5)*14*G.shake);
+  if(G.shake&&!calm&&S.vib&&(mode==='play'||mode==='menu'))g.translate((Math.random()-.5)*16*G.shake,(Math.random()-.5)*14*G.shake);
   
   let q=g.createLinearGradient(0,0,0,hor);const pi=ngt>.5?2:0,glow=[];q.addColorStop(0,pal[0]);q.addColorStop(.92,pal[1]);g.fillStyle=q;g.fillRect(-20,-20,W+40,hor+40);
   const sx=W*.5-cur*W*2+U0*.45,sy=hor*.62;if(rain<.6){g.globalAlpha=1-rain;q=g.createRadialGradient(sx,sy,U0*.1,sx,sy,U0*1.1);q.addColorStop(0,'rgba(255,244,200,.75)');q.addColorStop(1,'rgba(255,244,200,0)');g.fillStyle=q;g.fillRect(0,0,W,hor);
@@ -670,7 +670,7 @@ const fx=rain=>{festFx();
   g.globalAlpha=1};
 /* the far view of an area, painted once for the 3D backdrop */
 const farArt=(e,a)=>{const o=[g,W,H,hor,U0,cur];g=e.getContext('2d');g.clearRect(0,0,e.width,e.height);W=e.width;hor=e.height-2;U0=300;cur=0;const q=G.clock;skyline(a===3?0:a,1,AR[a].c||env().dp,0);if(FS==='tiranga'&&S.city===0){g.save();g.globalCompositeOperation='source-atop';g.globalAlpha=.62;const y0=hor*.25,b=(hor-y0)/3;['#ff8a1c','#fff','#128a45'].forEach((f,i)=>{const q=g.createLinearGradient(W*.36,0,W*.64,0);q.addColorStop(0,f+(f.length<5?'0':'00'));q.addColorStop(.25,f);q.addColorStop(.75,f);q.addColorStop(1,f+(f.length<5?'0':'00'));g.fillStyle=q;g.fillRect(0,i?y0+i*b:0,W,i?b+1:y0+b)});g.restore()}g.save();g.globalCompositeOperation='destination-out';{const k=g.createLinearGradient(0,hor,0,hor*.35);k.addColorStop(0,'rgba(0,0,0,.6)');k.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=k;g.fillRect(0,0,W,H)}g.restore();G.clock=q;[g,W,H,hor,U0,cur]=o};
-function draw3(){const e=env(),{rain,m}=e;e.lean=mode==='menu'?Math.cos(G.clock*.7)*.05:G.ln;if(G.shake&&!calm&&S.vib)e.cam+=(Math.random()-.5)*.09*G.shake;G3.draw(e);g.clearRect(0,0,W,H);
+function draw3(){const e=env(),{rain,m}=e;e.lean=mode==='menu'?Math.cos(G.clock*.7)*.05:G.ln;if(G.shake&&!calm&&S.vib&&(mode==='play'||mode==='menu'))e.cam+=(Math.random()-.5)*.09*G.shake;G3.draw(e);g.clearRect(0,0,W,H);
   if(G.horn>.45){g.strokeStyle='#fff';g.lineWidth=4;for(let i=0;i<3;i++){g.globalAlpha=.7-i*.2;g.beginPath();g.arc(xx(G.x,1),yy(1)-U0*.3,U0*(.36+(.9-G.horn)*.6+i*.12),-2.3,-.84);g.stroke()}}
   powerFx();
   if(G.mg>0&&(G.mg>1.5||G.clock*8%2<1)){g.strokeStyle='#ffd12e';g.lineWidth=3;for(let i=0;i<2;i++){const t=(G.clock*1.4+i*.5)%1;g.globalAlpha=t;g.beginPath();g.ellipse(xx(G.x,1),yy(1)-U0*(G.h+.2),U0*(.75-t*.4),U0*(.4-t*.2),0,0,7);g.stroke()}}
@@ -711,7 +711,7 @@ const TIPS=[['Laal jhandi dikhe to side ho jao','A red flag means deep mud or wa
 const gate=async()=>{if(!ld||S.mute)return;snd();for(let i=0;i<8&&A&&A.state!=='running';i++)await nap(40);
     if(!CGB&&A&&A.state!=='running'){clearInterval(tipT);$('lbar').hidden=true;const e=$('ltx');e.className='tap';e.textContent=_('Tap karo','Tap to begin');$('load').classList.add('rdy');await new Promise(y=>{for(const t of['click','touchend','keydown'])addEventListener(t,y,{once:true})})}};
 const go3=async()=>{$('ltx').textContent=_('Auto start ho raha hai...','Starting the auto...');bar(8);await nap(40);if(!S.gfx){bar(100);await gate();open3()}const cut=setTimeout(open3,30000),get=u=>load(u).catch(()=>nap(600).then(()=>load(u)));
-  try{await get('three.min.js');bar(40);await get('g3.js?v=a244eefa30');bar(55);await Promise.race([FT,nap(3000)]);await nap(30);if(!ld&&S.gfx)return;
+  try{await get('three.min.js');bar(40);await get('g3.js?v=48194d785d');bar(55);await Promise.race([FT,nap(3000)]);await nap(30);if(!ld&&S.gfx)return;
     const q=makeG3({pv,get G(){return G},get mode(){return mode},S,CT,BOSS,riders:()=>bty()===2?riders():G.ps.map(p=>pv(p.f,p.wd)),stops,AR,SHOPS,SKINS,PIC,FOLK,hash,clamp,slog,areaAt,gapAt,tunAt,T1,T2,farArt,AU,acol,STK,FS,FF,trainX,hd:weak?1:1.4},$('gl'));if(q3)q.quality(q3);
     if(ld){let n=0,t=performance.now();while(ld&&q.warm()){n++;if(performance.now()-t>30){bar(Math.min(96,62+n*.4));await nap(0);t=performance.now()}}wm=false;if(!ld&&S.gfx)return}
     G3=q;size();show();if(ld){draw3();let n=0;while(ld&&q.prewarm()){bar(Math.min(99,84+n++*.35));await nap(0)}draw3();bar(100);await nap(180)}}catch(e){console.warn('3D off',e);G3=null;size()}
