@@ -764,7 +764,7 @@ const TIPS=[['Laal jhandi dikhe to side ho jao','A red flag means deep mud or wa
 const gate=async()=>{if(!ld||S.mute)return;snd();for(let i=0;i<8&&A&&A.state!=='running';i++)await nap(40);
     if(!CGB&&A&&A.state!=='running'){clearInterval(tipT);$('lbar').hidden=true;const e=$('ltx');e.className='tap';e.textContent=_('Tap karo','Tap to begin');$('load').classList.add('rdy');await new Promise(y=>{for(const t of['click','touchend','keydown'])addEventListener(t,y,{once:true})})}};
 const go3=async()=>{$('ltx').textContent=_('Auto start ho raha hai...','Starting the auto...');bar(8);await nap(40);const get=u=>load(u).catch(()=>nap(600).then(()=>load(u)));
-  try{await get('three.min.js');bar(40);await get('g3.js?v=ba7e69b843');bar(55);await Promise.race([FT,nap(3000)]);await nap(30);
+  try{await get('three.min.js');bar(40);await get('g3.js?v=e8104bc26d');bar(55);await Promise.race([FT,nap(3000)]);await nap(30);
     const q=makeG3({pv,get G(){return G},get mode(){return mode},S,CT,BOSS,riders:()=>bty()===2?riders():G.ps.map(p=>pv(p.f,p.wd)),stops,AR,SHOPS,SKINS,PIC,FOLK,hash,clamp,slog,areaAt,gapAt,tunAt,T1,T2,farArt,AU,acol,STK,FS,FF,trainX,hd:weak?1:1.4},$('gl'));if(q3)q.quality(q3);
     if(ld){let n=0,t=performance.now();while(ld&&q.warm()){n++;if(performance.now()-t>30){bar(Math.min(96,62+n*.4));await nap(0);t=performance.now()}}wm=false}
     G3=q;size();show();if(ld){draw3();let n=0;while(ld&&q.prewarm()){bar(Math.min(99,84+n++*.35));await nap(0)}draw3();bar(100);await nap(180)}}catch(e){G3=null;fail3(e);return}
